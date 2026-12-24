@@ -103,7 +103,7 @@ the parts of the source.
   the compiler of Rattle writes.
 - The server does not find a crate that only a macro or a loop of a Bazel file declares.
 - If a file has many macros or imports with errors, rust-analyzer can be slow until the next edit.
-- The server does not read a `.rt` file with more than 2,000 levels of brackets and operators.
+- The server does not read a `.rt` file with more than 600 levels of brackets and operators.
 
 ## Measure the server
 

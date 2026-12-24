@@ -369,9 +369,9 @@ fn a_deep_text_does_not_end_the_server() {
     positions["positions"] = json!([{"line": 0, "character": 5000}]);
     let mut text = editor.text(LIB);
     for (open, levels) in [
-        ("mod a { ", 600),
-        ("(", 1900),
-        ("{ ", 1900),
+        ("mod a { ", 200),
+        ("(", 590),
+        ("{ ", 590),
         ("(", 50_000),
         ("!", 50_000),
     ] {

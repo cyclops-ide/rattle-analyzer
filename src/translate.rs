@@ -318,8 +318,11 @@ pub const DIALECT_SUFFIX: &str = "__in_dialect";
 pub const GHOST_FIELD: &str = " __ghost: ";
 
 /// The maximum nesting depth of a file. rust-analyzer uses one stack frame for each level of a
-/// syntax tree, and a stack overflow stops the server.  Thus the view of a deeper file is empty.
-const DEEPEST: usize = 2000;
+/// syntax tree, and a stack overflow stops the server. Thus the view of a deeper file is empty.
+///
+/// rust-analyzer removes a syntax tree in a thread with a stack of 2 MB. In a build for the tests,
+/// one level can use 1.2 KB of it. Thus this limit uses less than half of that stack.
+const DEEPEST: usize = 600;
 
 pub fn translate(source: &str, site: &Site, forms: &Forms) -> View {
     let tokens = lex(source);
@@ -1643,5 +1646,38 @@ impl<'a> Translator<'a> {
         self.patches
             .sort_by_key(|patch| (patch.source.start, patch.source.end));
         View::new(&text, self.patches)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use syntax::{Edition, SourceFile};
+
+    /// rust-analyzer has a stack of 2 MB in the thread that removes a syntax tree. This test uses
+    /// half of it. A stack overflow stops the full test run.
+    #[test]
+    fn a_small_stack_can_remove_the_deepest_tree() {
+        for open in ["{ ", "(", "f(", "if a { ", "mod a { ", "match a { b => "] {
+            let depth_of = |levels: usize| {
+                let text = open.repeat(levels);
+                depth(&text, &lex(&text))
+            };
+            let levels = (1..=DEEPEST).rev().find(|&it| depth_of(it) <= DEEPEST);
+            let text = format!("fn f() {{ {}", open.repeat(levels.unwrap()));
+            let parse = move || {
+                let parse = SourceFile::parse(&text, Edition::CURRENT);
+                parse.syntax_node().green().to_owned()
+            };
+            let green = with_stack(64 << 20, parse);
+            // The thread of rust-analyzer must release the syntax tree first.
+            std::thread::sleep(std::time::Duration::from_millis(300));
+            with_stack(1 << 20, move || drop(green));
+        }
+    }
+
+    fn with_stack<T: Send + 'static>(size: usize, run: impl FnOnce() -> T + Send + 'static) -> T {
+        let thread = std::thread::Builder::new().stack_size(size).spawn(run);
+        thread.unwrap().join().unwrap()
     }
 }
