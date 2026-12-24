@@ -1,0 +1,5 @@
+[toolchain]
+# Pin the channel. Thus each person and CI use the same compiler.
+channel = "1.99.0"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

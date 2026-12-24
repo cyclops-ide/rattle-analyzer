@@ -1,0 +1,48 @@
+[package]
+name = "rattle-analyzer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+description = "A language server for Rattle and AnTT"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/cyclops-ide/rattle-analyzer"
+readme = "README.md"
+keywords = ["rattle", "antt", "lsp", "language-server", "verification"]
+categories = ["development-tools", "text-editors"]
+# A crate on crates.io cannot depend on a Git repository, and AnTT has no release there.
+publish = false
+
+[workspace]
+
+[dependencies]
+ide = { package = "ra_ap_ide", version = "=0.0.373" }
+ide-db = { package = "ra_ap_ide_db", version = "=0.0.373" }
+hir = { package = "ra_ap_hir", version = "=0.0.373" }
+base-db = { package = "ra_ap_base_db", version = "=0.0.373" }
+cfg = { package = "ra_ap_cfg", version = "=0.0.373" }
+vfs = { package = "ra_ap_vfs", version = "=0.0.373" }
+syntax = { package = "ra_ap_syntax", version = "=0.0.373" }
+parser = { package = "ra_ap_parser", version = "=0.0.373" }
+paths = { package = "ra_ap_paths", version = "=0.0.373" }
+intern = { package = "ra_ap_intern", version = "=0.0.373" }
+# The front end and the checker of AnTT.
+antt-cli = { git = "https://github.com/anthropics/rattle", rev = "3237c1496bb7566637d2bacf51c67d8c984d4e56" }
+antt-elab = { git = "https://github.com/anthropics/rattle", rev = "3237c1496bb7566637d2bacf51c67d8c984d4e56" }
+antt-ide = { git = "https://github.com/anthropics/rattle", rev = "3237c1496bb7566637d2bacf51c67d8c984d4e56" }
+antt-native = { git = "https://github.com/anthropics/rattle", rev = "3237c1496bb7566637d2bacf51c67d8c984d4e56" }
+antt-terms = { git = "https://github.com/anthropics/rattle", rev = "3237c1496bb7566637d2bacf51c67d8c984d4e56" }
+antt-text = { git = "https://github.com/anthropics/rattle", rev = "3237c1496bb7566637d2bacf51c67d8c984d4e56" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lsp-types = "0.97"
+lsp-server = "0.10"
+crossbeam-channel = "0.5"
+rayon = "1"
+memchr = "2"
+triomphe = { version = "0.1", default-features = false, features = ["std"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["env-filter", "fmt"] }
+
+[profile.release]
+debug = false
+strip = true

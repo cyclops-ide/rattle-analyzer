@@ -1,0 +1,3 @@
+# Use only stable options. Thus CI does not use a `nightly` toolchain.
+edition = "2024"
+max_width = 100

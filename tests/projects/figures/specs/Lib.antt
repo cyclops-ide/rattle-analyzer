@@ -1,0 +1,7 @@
+-- The side of a figure of the grid.
+abbrev pub IsSide : ℕ → Type 0
+IsSide side = side ≤ 1000
+
+-- It is one of the two.
+abbrev pub IsOneOf : (one a b : ℕ) → Type 0
+IsOneOf one a b = (one ≡ a) ⊎ (one ≡ b)

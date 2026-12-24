@@ -1,0 +1,12 @@
+/target
+
+# Editors
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# The private files of a person
+.claude/*.local.*
+CLAUDE.local.md
+.env*

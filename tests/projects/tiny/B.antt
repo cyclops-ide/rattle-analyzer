@@ -1,0 +1,4 @@
+from tiny.A use same
+
+pub twice : {A : Type 0} → A → A
+twice x = same (same x)

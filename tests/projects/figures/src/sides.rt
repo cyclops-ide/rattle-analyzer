@@ -1,0 +1,5 @@
+//! The sides of a figure.
+
+pub struct Sides {
+    pub count: usize,
+}

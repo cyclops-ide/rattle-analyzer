@@ -1,0 +1,11 @@
+mod proofs where
+
+use Rattle.figures.crate.needs as needs
+use Rattle.figures.crate.types as types
+
+pub longest : needs.longest-needs
+longest = record { returns = λ known. known }
+
+-- A lemma that only mentions a type, so it is no proof of it.
+pub same : types.Square → types.Square
+same square = square
