@@ -9,13 +9,32 @@ Anthropic and the project rust-analyzer do not make or support this server.
 
 ## Quickstart
 
+Each [release](https://github.com/cyclops-ide/rattle-analyzer/releases) has a program for these
+computers:
+
+| Computer | Target |
+|---|---|
+| A Mac with an Apple processor | `aarch64-apple-darwin` |
+| Linux on x86-64, with glibc 2.35 or newer | `x86_64-unknown-linux-gnu` |
+| Linux on ARM64, with glibc 2.35 or newer | `aarch64-unknown-linux-gnu` |
+
+These commands install the program in `~/.local/bin`. Replace the target with that of your
+computer, and make sure that `~/.local/bin` is in `PATH`.
+
 ```bash
-cargo install --locked --git https://github.com/cyclops-ide/rattle-analyzer
+target=aarch64-apple-darwin
+mkdir -p ~/.local/bin
+curl -fL "https://github.com/cyclops-ide/rattle-analyzer/releases/latest/download/rattle-analyzer-$target.tar.gz" |
+  tar -xz -C ~/.local/bin --strip-components 1 "rattle-analyzer-$target/rattle-analyzer"
 rattle-analyzer --version
 ```
 
-This builds the program from its source with Rust 1.98 or newer. The program operates on Linux and
-macOS.
+`SHA256SUMS` of the release gives the checksum of each file. For a different computer, build the
+program from its source with Rust 1.98 or newer:
+
+```bash
+cargo install --locked --git https://github.com/cyclops-ide/rattle-analyzer
+```
 
 An editor starts `rattle-analyzer` without arguments and uses the Language Server Protocol on the
 standard input and the standard output. This is an example for Neovim 0.11:
@@ -107,4 +126,5 @@ You can use this project with the [MIT license](LICENSE-MIT) or the [Apache Lice
 
 The program contains crates of [rust-analyzer](https://github.com/rust-lang/rust-analyzer) (MIT or
 Apache-2.0) and of [AnTT](https://github.com/anthropics/rattle) (Apache-2.0, copyright 2026
-Anthropic PBC). If you give the program to other persons, include the notices of these projects.
+Anthropic PBC). The folder `licenses` of a release has the notices of these projects. If you give
+the program to other persons, include that folder.

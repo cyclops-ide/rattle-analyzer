@@ -33,6 +33,7 @@ Compare the results before and after the change. `README.md` gives the commands.
 | `src/antt/` | The names and the libraries of AnTT. |
 | `src/server/` | The language server, with one module for each feature. |
 | `src/stats.rs` | The commands that measure the server. |
+| `release/` | The script that makes the archive of a release, and the format of its notices. |
 | `tests/server.rs` | The tests of the full server, with the projects of `tests/projects`. |
 
 ## Dependencies
@@ -40,6 +41,19 @@ Compare the results before and after the change. `README.md` gives the commands.
 The manifest gives one version of the crates of rust-analyzer and one revision of AnTT, because
 their interfaces change frequently. Change all the crates of rust-analyzer to the same version in
 one commit. Change all the crates of AnTT to the same revision in one commit.
+
+## Make a release
+
+The workflow `release` builds the program for each target with `release/package.sh`. A tag starts
+it and publishes a GitHub release. A manual start of the workflow does not publish the program.
+
+1. Set the version in `Cargo.toml`, and run `cargo check` to change `Cargo.lock`.
+2. In `CHANGELOG.md`, move the text of `[Unreleased]` to a section `## [X.Y.Z] - YYYY-MM-DD`.
+3. Commit the change to `main` and wait for CI.
+4. Push the tag `vX.Y.Z` of that commit.
+
+The workflow stops if the tag does not agree with the version or if the changelog has no section
+for it. The text of that section is the text of the release.
 
 ## Text and commits
 

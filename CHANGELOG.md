@@ -10,5 +10,6 @@ This file gives the changes of each version. Its format is
 
 - The language server for Rattle and AnTT, with the features in the list of `README.md`.
 - The commands that measure how much of a project the server can read.
+- Releases on GitHub with the program for macOS and Linux.
 
 [Unreleased]: https://github.com/cyclops-ide/rattle-analyzer/commits/main

@@ -162,3 +162,12 @@ This dictionary gives the terms of rattle-analyzer. It applies to each file.
 | git hook | A program that Git runs before a commit. |
 | rule setting | A value in the configuration of stelint that changes a rule. |
 | GitHub | The service that holds this repository. |
+| workflow | A file of commands that GitHub runs for this repository. |
+| to attest | To show, with a signature of GitHub, which workflow made a file. |
+| to publish | To make a version available to all persons. |
+| archive | One compressed file that holds the program and its notices. |
+| Mac | A computer that runs macOS. |
+| Apple | The group that makes the Mac. |
+| processor | The part of a computer that runs the programs. |
+| ARM64 | The type of processor with the name `aarch64` in a target. |
+| glibc | The library with the primary functions of most Linux systems. |
