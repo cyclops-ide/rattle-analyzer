@@ -6,6 +6,11 @@ This file gives the changes of each version. Its format is
 
 ## [Unreleased]
 
+### Added
+
+- The request `rattle-analyzer/libraryFolder`, which gives an editor the folder of the standard
+  library.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

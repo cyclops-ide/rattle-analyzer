@@ -48,6 +48,7 @@ pub fn capabilities(encoding: Encoding) -> Value {
             "signatureHelpProvider": {"triggerCharacters": ["(", ",", "<"]},
             "semanticTokensProvider": {"legend": tokens::legend(), "full": true, "range": true},
             "workspace": {"workspaceFolders": {"supported": true, "changeNotifications": true}},
+            "experimental": {"libraryFolder": true},
         },
         "serverInfo": {"name": "rattle-analyzer", "version": env!("CARGO_PKG_VERSION")},
     })
@@ -93,6 +94,16 @@ fn links(
     targets.iter().filter_map(link).collect()
 }
 
+/// Gives the folder of the standard library, or `null` if the server did not find a copy of Rattle.
+fn library_folder(world: &World) -> Value {
+    let folder = world.workspace.rattle.as_ref().map(|it| it.join("library"));
+    // The editor can give a folder that does not hold Rattle.
+    folder
+        .filter(|it| it.join("core/src/lib.rt").is_file())
+        .and_then(|it| world.names.uri(&it))
+        .map_or(Value::Null, |uri| json!({"uri": uri}))
+}
+
 fn locations(world: &World, targets: &[Target]) -> Value {
     json!(
         targets
@@ -131,6 +142,7 @@ pub fn answer(
                 params["query"].as_str().unwrap_or_default()
             )?)));
         }
+        "rattle-analyzer/libraryFolder" => return Ok(Ok(library_folder(world))),
         "callHierarchy/incomingCalls" | "callHierarchy/outgoingCalls" => {
             let item = json!({"textDocument": {"uri": params["item"]["uri"]}, "position": params["item"]["selectionRange"]["start"]});
             let Some(About { path, offset }) = about(world, &item) else {

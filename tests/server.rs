@@ -389,6 +389,29 @@ fn a_deep_text_does_not_end_the_server() {
     assert!(editor.close());
 }
 
+#[test]
+fn an_editor_gets_the_folder_of_the_standard_library() {
+    let mut editor = Editor::open("figures");
+    assert_eq!(editor.capabilities["experimental"]["libraryFolder"], true);
+    let without = editor.ask("rattle-analyzer/libraryFolder", Value::Null);
+    assert_eq!(without, Value::Null);
+
+    let root = client::project("figures");
+    let rattle = root.join("rattle");
+    let options = json!({"rattleFolder": rattle.to_str().unwrap()});
+    let mut editor = Editor::start(root, options, json!({}));
+    let without = editor.ask("rattle-analyzer/libraryFolder", Value::Null);
+    assert_eq!(without, Value::Null, "a folder that does not hold Rattle");
+
+    let root = client::project("figures");
+    let core = root.join("rattle/library/core/src");
+    std::fs::create_dir_all(&core).unwrap();
+    std::fs::write(core.join("lib.rt"), "pub struct Unit;\n").unwrap();
+    let mut editor = Editor::start(root, json!({}), json!({}));
+    let found = editor.ask("rattle-analyzer/libraryFolder", Value::Null);
+    assert_eq!(found, json!({"uri": editor.address("rattle/library")}));
+}
+
 /// This test must have a copy of Rattle: `RATTLE_FOLDER=... cargo test`.
 #[test]
 fn the_standard_library_is_known() {

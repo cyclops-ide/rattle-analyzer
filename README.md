@@ -62,9 +62,14 @@ vim.lsp.enable("rattle")
 | Rename | The code, and the AnTT text that uses the name. | The AnTT text, and the contracts that use the name. |
 | Diagnostics | Syntax errors, modules without a file, and the AnTT text of contracts. | Syntax errors. In an AnTT project, also each error of the checker of AnTT. |
 
-One request is not in the protocol. `rattle-analyzer/proofLinks` gets `{textDocument}` and gives a
-list of `{range, targets}`. In code, each range is a function that has proofs. In a file of proofs,
-each range is a proof, and its target is the function. An editor can show marks at these ranges.
+Two requests are not in the protocol:
+
+- `rattle-analyzer/proofLinks` gets `{textDocument}` and gives a list of `{range, targets}`. In
+  code, each range is a function that has proofs. In a file of proofs, each range is a proof, and
+  its target is the function. An editor can show marks at these ranges.
+- `rattle-analyzer/libraryFolder` has no parameters and gives `{uri}`, the folder of the standard
+  library. If the server did not find the library, the response is `null`. In the response to
+  `initialize`, `experimental.libraryFolder` tells an editor that the server knows this request.
 
 ## Configuration
 
